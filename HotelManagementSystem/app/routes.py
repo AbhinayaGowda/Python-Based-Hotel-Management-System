@@ -3,9 +3,46 @@ from . import customer, room, booking, billing
 
 bp = Blueprint('main', __name__)
 
+from flask import Blueprint, render_template, request, redirect, url_for
+from . import customer, room, booking, billing
+from datetime import datetime
+
+bp = Blueprint('main', __name__)
+
+def calculate_total_revenue():
+    total_revenue = 0
+    bookings = booking.get_bookings()
+    rooms = room.get_rooms()
+    for b in bookings:
+        checkin_date = datetime.strptime(b['Check-in Date'], '%Y-%m-%d')
+        checkout_date = datetime.strptime(b['Check-out Date'], '%Y-%m-%d')
+        number_of_nights = (checkout_date - checkin_date).days
+        room_number = b['Room Number']
+        room_price = 0
+        for r in rooms:
+            if r['Room Number'] == room_number:
+                room_price = int(r['Price'])
+                break
+        total_revenue += room_price * number_of_nights
+    return total_revenue
+
 @bp.route('/')
 def index():
-    return render_template('index.html')
+    customers_count = len(customer.get_customers())
+    rooms_data = room.get_rooms()
+    available_rooms = len([r for r in rooms_data if r['Availability'].lower() == 'available'])
+    booked_rooms = len(rooms_data) - available_rooms
+    total_revenue = calculate_total_revenue()
+    recent_bookings = booking.get_bookings()[-5:]
+    customers_data = customer.get_customers()
+
+    return render_template('index.html',
+                    customers_count=customers_count,
+                    available_rooms=available_rooms,
+                    booked_rooms=booked_rooms,
+                    total_revenue=total_revenue,
+                    recent_bookings=recent_bookings,
+                    customers=customers_data)
 
 @bp.route('/customers', methods=['GET', 'POST'])
 def customers():
