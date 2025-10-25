@@ -1,0 +1,70 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="row">
+  <div class="col-md-4">
+    <div class="card">
+      <div class="card-header">
+        <h3><i class="fas fa-door-plus"></i> Add Room</h3>
+      </div>
+      <div class="card-body">
+        <form method="post">
+          <div class="mb-3">
+            <label for="room_number" class="form-label">Room Number</label>
+            <input type="text" class="form-control" id="room_number" name="room_number" required>
+          </div>
+          <div class="mb-3">
+            <label for="room_type" class="form-label">Type</label>
+            <input type="text" class="form-control" id="room_type" name="room_type" required>
+          </div>
+          <div class="mb-3">
+            <label for="price" class="form-label">Price</label>
+            <input type="text" class="form-control" id="price" name="price" required>
+          </div>
+          <div class="mb-3">
+            <label for="availability" class="form-label">Availability</label>
+            <input type="text" class="form-control" id="availability" name="availability" required>
+          </div>
+          <button type="submit" class="btn btn-primary"><i class="fas fa-plus"></i> Add Room</button>
+        </form>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-8">
+    <div class="card">
+      <div class="card-header">
+        <h3><i class="fas fa-door-open"></i> Rooms</h3>
+      </div>
+      <div class="card-body">
+        <table class="table table-striped">
+          <thead>
+            <tr>
+              <th>Room Number</th>
+              <th>Type</th>
+              <th>Price</th>
+              <th>Availability</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for room in rooms %}
+              <tr>
+                <td>{{ room['Room Number'] }}</td>
+                <td>{{ room.Type }}</td>
+                <td>{{ room.Price }}</td>
+                <td>{{ room.Availability }}</td>
+                <td>
+                  <a href="{{ url_for('main.edit_room', room_id=loop.index0) }}" class="btn btn-sm btn-warning"><i class="fas fa-edit"></i> Edit</a>
+                  <form action="{{ url_for('main.delete_room', room_id=loop.index0) }}" method="post" style="display: inline;">
+                    <button type="submit" class="btn btn-sm btn-danger"><i class="fas fa-trash"></i> Delete</button>
+                  </form>
+                </td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,44 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-md-6">
+    <div class="card">
+      <div class="card-header">
+        <h3><i class="fas fa-book-reader"></i> Edit Booking</h3>
+      </div>
+      <div class="card-body">
+        <form method="post" action="{{ url_for('main.edit_booking', booking_id=booking_id) }}">
+          <div class="mb-3">
+            <label for="customer_id" class="form-label">Customer</label>
+            <select class="form-select" id="customer_id" name="customer_id" required>
+              <option value="">Select Customer</option>
+              {% for customer in customers %}
+                <option value="{{ loop.index0 }}" {% if (booking['Customer ID']|int) == loop.index0 %}selected{% endif %}>{{ customer.Name }}</option>
+              {% endfor %}
+            </select>
+          </div>
+          <div class="mb-3">
+            <label for="room_number" class="form-label">Room</label>
+            <select class="form-select" id="room_number" name="room_number" required>
+              <option value="">Select Room</option>
+              {% for room in rooms %}
+                <option value="{{ room['Room Number'] }}" {% if booking['Room Number'] == room['Room Number'] %}selected{% endif %}>{{ room['Room Number'] }} - {{ room.Type }}</option>
+              {% endfor %}
+            </select>
+          </div>
+          <div class="mb-3">
+            <label for="checkin_date" class="form-label">Check-in Date</label>
+            <input type="date" class="form-control" id="checkin_date" name="checkin_date" value="{{ booking['Check-in Date'] }}" required>
+          </div>
+          <div class="mb-3">
+            <label for="checkout_date" class="form-label">Check-out Date</label>
+            <input type="date" class="form-control" id="checkout_date" name="checkout_date" value="{{ booking['Check-out Date'] }}" required>
+          </div>
+          <button type="submit" class="btn btn-primary"><i class="fas fa-save"></i> Update Booking</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

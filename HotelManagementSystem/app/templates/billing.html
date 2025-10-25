@@ -1,0 +1,67 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="row">
+  <div class="col-md-4">
+    <div class="card">
+      <div class="card-header">
+        <h3><i class="fas fa-file-invoice"></i> Generate Bill</h3>
+      </div>
+      <div class="card-body">
+        <form method="post">
+          <div class="mb-3">
+            <label for="booking_id" class="form-label">Select Booking</label>
+            <select class="form-select" id="booking_id" name="booking_id" required>
+              <option value="">Select a booking to generate a bill</option>
+              {% for booking in bookings %}
+                <option value="{{ loop.index0 }}">Booking for {{ customers[booking['Customer ID']|int].Name }} in Room {{ booking['Room Number'] }}</option>
+              {% endfor %}
+            </select>
+          </div>
+          <button type="submit" class="btn btn-primary"><i class="fas fa-calculator"></i> Generate Bill</button>
+        </form>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-8">
+    {% if total_bill %}
+      <div class="card">
+        <div class="card-header">
+          <h3><i class="fas fa-receipt"></i> Bill Details</h3>
+        </div>
+        <div class="card-body">
+          <table class="table table-striped">
+            <tbody>
+              <tr>
+                <th>Customer</th>
+                <td>{{ customers[booking['Customer ID']|int].Name }}</td>
+              </tr>
+              <tr>
+                <th>Room Number</th>
+                <td>{{ booking['Room Number'] }}</td>
+              </tr>
+              <tr>
+                <th>Check-in Date</th>
+                <td>{{ booking['Check-in Date'] }}</td>
+              </tr>
+              <tr>
+                <th>Check-out Date</th>
+                <td>{{ booking['Check-out Date'] }}</td>
+              </tr>
+              <tr>
+                <th>Number of Nights</th>
+                <td>{{ nights }}</td>
+              </tr>
+              <tr>
+                <th>Total Bill</th>
+                <td><b>${{ total_bill }}</b></td>
+              </tr>
+            </tbody>
+          </table>
+          <button class="btn btn-success" onclick="window.print()"><i class="fas fa-print"></i> Print Bill</button>
+        </div>
+      </div>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-md-6">
+    <div class="card">
+      <div class="card-header">
+        <h3><i class="fas fa-user-edit"></i> Edit Customer</h3>
+      </div>
+      <div class="card-body">
+        <form method="post" action="{{ url_for('main.edit_customer', customer_id=customer_id) }}">
+          <div class="mb-3">
+            <label for="name" class="form-label">Name</label>
+            <input type="text" class="form-control" id="name" name="name" value="{{ customer.Name }}" required>
+          </div>
+          <div class="mb-3">
+            <label for="contact" class="form-label">Contact</label>
+            <input type="text" class="form-control" id="contact" name="contact" value="{{ customer.Contact }}" required>
+          </div>
+          <div class="mb-3">
+            <label for="id_proof" class="form-label">ID Proof</label>
+            <input type="text" class="form-control" id="id_proof" name="id_proof" value="{{ customer['ID Proof'] }}" required>
+          </div>
+          <button type="submit" class="btn btn-primary"><i class="fas fa-save"></i> Update Customer</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
